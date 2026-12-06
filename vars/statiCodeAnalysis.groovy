@@ -1,9 +1,9 @@
-def call(String sonarCredentialsId) {
+def call() {
 
     withSonarQubeEnv('SonarQube') {
 
         sh """
-            mvn sonar:sonar \
+            mvn clean verify sonar:sonar \
             -Dsonar.projectKey=employee-api \
             -Dsonar.projectName=employee-api
         """
